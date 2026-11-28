@@ -291,6 +291,40 @@
         color: var(--muted);
         font-size: 14px;
       }
+      .gallery {
+        padding: 24px 0 8px;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 18px;
+        margin-top: 8px;
+      }
+      figure.shot {
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--bg-soft);
+      }
+      figure.shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      figure.shot figcaption {
+        padding: 12px 16px 14px;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      figure.shot figcaption b {
+        display: block;
+        color: var(--text);
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+
       .pricing {
         padding: 56px 0;
       }
@@ -406,6 +440,7 @@
         </a>
         <nav class="top">
           <a href="#features">Features</a>
+          <a href="#gallery">Screenshots</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
           <a href="mailto:victorkevlf@gmail.com">Support</a>
@@ -541,6 +576,72 @@
               and does not expire.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <h2>A look inside</h2>
+        <p class="section-lede">
+          These are screenshots of the actual side panel, not mockups: the real
+          table, the real CSV output, and the real Pro unlock.
+        </p>
+        <div class="shots">
+          <figure class="shot">
+            <img
+              src="./shots/01-collect-and-dedupe.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="The Agency Lead Exporter side panel showing 128 collected leads, each labelled with its source directory."
+            />
+            <figcaption>
+              <b>One list, three directories</b>
+              Every lead keeps a source label and duplicates collapse by website
+              domain.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="./shots/02-clean-csv-export.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="The exported CSV opened as a table, showing company name, website, rating, reviews, project size, hourly rate, employees and source columns."
+            />
+            <figcaption>
+              <b>A CSV you can open straight away</b>
+              Eleven columns, UTF-8 with a BOM, quoted fields and CRLF endings so
+              Excel never mangles a row.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="./shots/03-three-directories.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="The side panel with leads gathered from Clutch, DesignRush and GoodFirms."
+            />
+            <figcaption>
+              <b>Clutch, DesignRush and GoodFirms</b>
+              DesignRush profile pages are resolved into the agency's real
+              website.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="./shots/04-free-and-pro-pricing.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="The side panel showing the free plan badge, the 25-lead export note, and the Enter License Key field."
+            />
+            <figcaption>
+              <b>Free until it gets in the way</b>
+              25 leads per export are free; a one-time $29 key unlocks unlimited
+              exports on three installations.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
