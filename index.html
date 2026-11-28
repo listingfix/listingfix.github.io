@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agency Lead Exporter — Clutch, GoodFirms and DesignRush leads to clean CSV</title>
+    <meta
+      name="description"
+      content="A Chrome extension that turns Clutch, GoodFirms and DesignRush agency listings into a clean, deduplicated CSV. Free for up to 25 leads; Pro unlocks unlimited exports for a one-time $29."
+    />
+    <link rel="icon" href="icon128.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --bg-soft: #f6f8fa;
+        --text: #1c1f23;
+        --muted: #5b6572;
+        --line: #e3e7ec;
+        --accent: #1f6feb;
+        --accent-soft: #e8f0fe;
+        --pro: #0f766e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14171b;
+          --bg-soft: #1b1f24;
+          --text: #e8eaed;
+          --muted: #a5adb8;
+          --line: #2b3139;
+          --accent: #6ea8fe;
+          --accent-soft: #1c2a3e;
+          --pro: #4fd1c5;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      a {
+        color: var(--accent);
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header.site {
+        border-bottom: 1px solid var(--line);
+      }
+      header.site .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        color: var(--text);
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      nav.top {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+      }
+      nav.top a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav.top a:hover {
+        color: var(--text);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: center;
+        padding: 64px 0 56px;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pro);
+        background: color-mix(in srgb, var(--pro) 12%, transparent);
+        border-radius: 999px;
+        padding: 4px 10px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: 44px;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin: 0 0 18px;
+      }
+      .lede {
+        font-size: 18px;
+        color: var(--muted);
+        margin: 0 0 26px;
+        max-width: 46ch;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 9px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn-ghost {
+        border-color: var(--line);
+        color: var(--text);
+        background: var(--bg);
+      }
+      .fineprint {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 14px 0 0;
+      }
+      /* panel mock */
+      .mock {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg-soft);
+        box-shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.45);
+        overflow: hidden;
+        font-size: 12px;
+      }
+      .mock-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .mock-title {
+        font-weight: 650;
+        font-size: 13px;
+      }
+      .pill {
+        font-size: 10px;
+        font-weight: 650;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--pro) 14%, transparent);
+        color: var(--pro);
+      }
+      .mock-body {
+        padding: 14px;
+        display: grid;
+        gap: 12px;
+      }
+      .mock-controls {
+        display: flex;
+        gap: 8px;
+      }
+      .mock-btn {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: #fff;
+      }
+      .mock-btn.ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .mock-stats {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      .mock-stats strong {
+        color: var(--text);
+        font-size: 14px;
+      }
+      table.mock-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      table.mock-table th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+        padding: 5px 6px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      table.mock-table td {
+        padding: 6px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 130px;
+      }
+      .src {
+        font-size: 9px;
+        color: var(--muted);
+        display: block;
+      }
+      .mock-foot {
+        border-top: 1px solid var(--line);
+        padding: 10px 14px;
+        background: var(--bg);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      section.features {
+        padding: 24px 0 8px;
+      }
+      h2 {
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+      }
+      .section-lede {
+        color: var(--muted);
+        margin: 0 0 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        background: var(--bg);
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .pricing {
+        padding: 56px 0;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        align-items: stretch;
+      }
+      .plan {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .plan.pro {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent) inset;
+      }
+      .plan h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .price {
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .price span {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .plan ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14px;
+        display: grid;
+        gap: 6px;
+      }
+      .plan .btn {
+        justify-content: center;
+        margin-top: auto;
+      }
+      .faq {
+        padding: 8px 0 64px;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      details p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        max-width: 70ch;
+      }
+      footer.site {
+        border-top: 1px solid var(--line);
+        background: var(--bg-soft);
+        padding: 32px 0 40px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer.site .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+      }
+      footer.site nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      footer.site a {
+        color: var(--muted);
+      }
+      .legal {
+        flex-basis: 100%;
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 4px 0 0;
+      }
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          padding: 40px 0 24px;
+        }
+        h1 {
+          font-size: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="mark" aria-hidden="true">AL</span>
+          Agency Lead Exporter
+        </a>
+        <nav class="top">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="mailto:victorkevlf@gmail.com">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Chrome extension</span>
+          <h1>Turn agency directories into a clean lead list.</h1>
+          <p class="lede">
+            Agency Lead Exporter reads the agency listings you already browse on
+            Clutch, GoodFirms and DesignRush, removes duplicates, paginates for
+            you, and downloads everything as one tidy CSV. Your leads stay in
+            your browser.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pricing">Get Pro — US$29 once</a>
+            <a class="btn btn-ghost" href="#features">See what it exports</a>
+          </div>
+          <p class="fineprint">
+            Free plan exports up to 25 leads per file. Pro is a one-time purchase,
+            not a subscription. Chrome Web Store listing coming soon.
+          </p>
+        </div>
+
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar">
+            <span class="mock-title">Agency Lead Exporter</span>
+            <span class="pill">Pro Unlocked</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-controls">
+              <span class="mock-btn">Start Scraping</span>
+              <span class="mock-btn ghost">Clear Data</span>
+            </div>
+            <div class="mock-stats">
+              <span>Total Leads Found: <strong>128</strong></span>
+              <span>Page 3 of 6…</span>
+            </div>
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Website</th>
+                  <th>Min Project</th>
+                  <th>Location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Northline Studio<span class="src">Clutch</span></td>
+                  <td>northline.studio</td>
+                  <td>$10,000+</td>
+                  <td>Lisbon</td>
+                </tr>
+                <tr>
+                  <td>Bright Harbor<span class="src">DesignRush</span></td>
+                  <td>brightharbor.co</td>
+                  <td>$5,000+</td>
+                  <td>Austin</td>
+                </tr>
+                <tr>
+                  <td>Kestrel Digital<span class="src">GoodFirms</span></td>
+                  <td>kestrel.digital</td>
+                  <td>$25,000+</td>
+                  <td>Manchester</td>
+                </tr>
+                <tr>
+                  <td>Paper Kite Labs<span class="src">Clutch</span></td>
+                  <td>paperkite.io</td>
+                  <td>$10,000+</td>
+                  <td>Toronto</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mock-foot">
+            <span class="mock-btn">Download CSV</span>
+            <span>11 columns · deduplicated</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <h2>Built for list building, not for browsing</h2>
+        <p class="section-lede">
+          Open a directory page, press Start, and let the extension collect the
+          fields you actually use in outreach.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Three directories, one list</h3>
+            <p>
+              Scrape Clutch, GoodFirms and DesignRush into a single file, with a
+              source column on every row.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Duplicates removed automatically</h3>
+            <p>
+              Leads are matched by website domain first, then profile URL, then
+              company name, so the same agency found twice collapses to one row.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Auto-pagination</h3>
+            <p>
+              Let it walk through the next pages of a directory while you work
+              elsewhere, then stop it whenever you have enough.
+            </p>
+          </div>
+          <div class="card">
+            <h3>An Excel-friendly CSV</h3>
+            <p>
+              Eleven columns, UTF-8 with a BOM, quoted fields and CRLF line
+              endings — accents survive, commas never break a row.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Local by design</h3>
+            <p>
+              Leads are stored in your own browser profile. There is no account,
+              no analytics, and no lead data sent to any server.
+            </p>
+          </div>
+          <div class="card">
+            <h3>No subscription</h3>
+            <p>
+              Buy Pro once and keep it. The licence covers three installations
+              and does not expire.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing" id="pricing">
+        <h2>One price, no renewals</h2>
+        <p class="section-lede">
+          Try it free. Upgrade only when the 25-lead cap gets in the way.
+        </p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <ul>
+              <li>All three directories</li>
+              <li>Deduplication and auto-pagination</li>
+              <li>Up to 25 leads per CSV export</li>
+              <li>No account required</li>
+            </ul>
+            <a class="btn btn-ghost" href="#faq">How do I install it?</a>
+          </div>
+          <div class="plan pro">
+            <h3>Pro</h3>
+            <div class="price">$29 <span>one-time</span></div>
+            <ul>
+              <li>Unlimited leads per export</li>
+              <li>Works on up to 3 installations</li>
+              <li>Licence never expires</li>
+              <li>Email support and 14-day refund policy</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://checkout.dodopayments.com/buy/pdt_0NsvvgAyB8uIHzrI6LFE1"
+              rel="noopener noreferrer"
+              >Buy Pro — US$29</a
+            >
+          </div>
+        </div>
+        <p class="fineprint">
+          Checkout, payment processing, tax and licence delivery are handled by
+          Dodo Payments as merchant of record. Your licence key arrives by email;
+          paste it into the extension's “Enter License Key” field. See the
+          <a href="./terms-of-sale.html">Terms of Sale and Refunds</a>.
+        </p>
+      </section>
+
+      <section class="faq" id="faq">
+        <h2>Questions</h2>
+        <p class="section-lede">Short answers to the usual ones.</p>
+
+        <details>
+          <summary>How do I install the extension?</summary>
+          <p>
+            Agency Lead Exporter is distributed through the Chrome Web Store. The
+            listing is being prepared; the install link will be added here as soon
+            as it is public. Chrome 116 or newer is required.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which directories are supported?</summary>
+          <p>
+            Clutch, GoodFirms and DesignRush listing pages, including their
+            subdomains. The extension does not support other sites. It also does
+            not sign in for you: directories sometimes require an account to see
+            more results.
+          </p>
+        </details>
+
+        <details>
+          <summary>What exactly ends up in the CSV?</summary>
+          <p>
+            Company name, website, rating, number of reviews, minimum project
+            size, hourly rate, employee count, location, primary service focus,
+            profile URL and source directory — eleven columns, one row per
+            deduplicated lead.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do you see my leads?</summary>
+          <p>
+            No. Scraping and CSV generation happen inside your browser. The only
+            network request the extension makes, other than loading the directory
+            pages, is licence verification with Dodo Payments. Details are in the
+            <a href="./privacy-policy.html">Privacy Policy</a>.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does the licence work?</summary>
+          <p>
+            One key, up to three active installations, no expiry. If you reinstall
+            Chrome or move to another computer and hit the activation limit, the
+            extension validates the existing key instead of creating a new
+            activation.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I get a refund?</summary>
+          <p>
+            Yes. Email us within 14 days of purchase and we will refund you through
+            Dodo Payments. Once refunded, the key stops working. The full policy
+            is in the <a href="./terms-of-sale.html">Terms of Sale</a>.
+          </p>
+        </details>
+
+        <details>
+          <summary>Is this affiliated with Clutch, GoodFirms or DesignRush?</summary>
+          <p>
+            No. It is an independent tool that reads pages you can already see.
+            Those directories, Google Chrome and Dodo Payments are trademarks of
+            their respective owners and do not sponsor or endorse it.
+          </p>
+        </details>
+      </section>
+    </div>
+
+    <footer class="site">
+      <div class="wrap">
+        <span>Agency Lead Exporter — an independent tool by listingfixsolutions.</span>
+        <nav>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms-of-sale.html">Terms of Sale</a>
+          <a href="mailto:victorkevlf@gmail.com">victorkevlf@gmail.com</a>
+        </nav>
+        <p class="legal">
+          Clutch, DesignRush, GoodFirms, Google Chrome and Dodo Payments are
+          trademarks of their respective owners and do not sponsor or endorse this
+          extension. Checkout and payment processing are provided by Dodo Payments
+          as merchant of record.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

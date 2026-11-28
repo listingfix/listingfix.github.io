@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Agency Lead Exporter</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #1c1f23;
+        --muted: #5b6572;
+        --line: #e3e7ec;
+        --accent: #1f6feb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15181c;
+          --text: #e8eaed;
+          --muted: #a5adb8;
+          --line: #2b3139;
+          --accent: #6ea8fe;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 24px 72px;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        margin: 0 0 8px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.3;
+        margin: 40px 0 10px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 24px 0 6px;
+      }
+      p,
+      li {
+        color: var(--text);
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 32px;
+      }
+      .summary {
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 24px 0 8px;
+      }
+      .summary p {
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 48px;
+        padding-top: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li + li {
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Agency Lead Exporter · Last updated and effective: November 28, 2026
+      </p>
+
+      <div class="summary">
+        <p>
+          <strong>Short version:</strong> the extension exports publicly visible
+          business listings you choose to scrape and keeps them in your browser.
+          We do not operate a server that receives your leads, and we do not use
+          analytics, advertising, or tracking. Apart from reading the directory
+          pages needed to build your list (including a DesignRush profile page
+          used to resolve an agency's website), the only network request is
+          license verification with Dodo Payments when you enter a Pro key and
+          periodic revalidation of that key while Pro is active.
+        </p>
+      </div>
+
+      <h2>1. Who we are</h2>
+      <p>
+        Agency Lead Exporter (the “extension”) is an independently developed
+        browser extension distributed through the Chrome Web Store. In this
+        policy, “we”, “us”, and “our” mean listingfixsolutions, the developer of
+        the extension. The extension is not affiliated with, endorsed by, or
+        operated by Clutch, DesignRush, GoodFirms, Google, or Dodo Payments.
+      </p>
+      <p>
+        Privacy questions and requests:
+        <a href="mailto:victorkevlf@gmail.com">victorkevlf@gmail.com</a>.
+      </p>
+
+      <h2>2. What the extension processes</h2>
+
+      <h3>2.1 Directory listing data (stays on your device)</h3>
+      <p>
+        When you open a supported directory page and press “Start Scraping”, the
+        extension reads the publicly visible business listing cards on that page.
+        Depending on the directory, this can include:
+      </p>
+      <ul>
+        <li>company name and website;</li>
+        <li>star rating and number of reviews;</li>
+        <li>minimum project size, hourly rate, and employee count;</li>
+        <li>location and primary service focus;</li>
+        <li>the public profile URL and the directory it came from.</li>
+      </ul>
+      <p>
+        This information is stored only in your browser using
+        <code>chrome.storage.local</code>. It is not sent to us or to any
+        analytics service. The CSV file is generated locally by your browser
+        when you press “Download CSV”. Removing the extension, or pressing
+        “Clear Data”, deletes it.
+      </p>
+      <p>
+        The extension does not read pages outside the supported directory hosts,
+        does not access your browsing history, and does not run on other sites.
+        It does not log in to directories, bypass paywalls or CAPTCHAs, or
+        collect data in the background. It reads only the page you have open and
+        only after you start a scrape.
+      </p>
+
+      <h3>2.2 License key and purchase information</h3>
+      <p>
+        Pro licenses are sold and fulfilled by
+        <a href="https://dodopayments.com" rel="noopener noreferrer">Dodo Payments</a>,
+        which acts as the merchant of record. When you activate a key, the
+        extension sends the key and an instance name (“Chrome Extension”) to
+        Dodo Payments at <code>live.dodopayments.com</code> to activate or
+        validate it. The extension also revalidates the stored key about every
+        six hours while the side panel is open and before an export when the
+        cached check is old, so a refunded or revoked key stops working. Dodo
+        Payments may process your IP address, request metadata, purchase email,
+        and payment details as part of that service. We do not receive or store
+        your card details.
+      </p>
+      <p>
+        The extension stores the license key, the activation instance ID
+        returned by Dodo Payments, a Pro flag, and the activation time in
+        <code>chrome.storage.local</code>. It discards the customer name and
+        email that Dodo Payments may return with an activation response. We may
+        see your email address and order details in the Dodo Payments dashboard
+        in order to provide support, honour refunds, and administer licenses.
+      </p>
+      <p>
+        Dodo Payments processes payment and buyer data under its own
+        <a
+          href="https://dodopayments.com/legal/privacy-policy"
+          rel="noopener noreferrer"
+          >privacy policy</a
+        >. Its checkout is opened in a new tab; the extension does not receive
+        your payment details.
+      </p>
+
+      <h3>2.3 What we do not collect</h3>
+      <ul>
+        <li>No analytics, telemetry, crash reporting, or advertising identifiers.</li>
+        <li>No browsing history, tabs, bookmarks, or data from unsupported sites.</li>
+        <li>No names, postal addresses, phone numbers, or contact emails from listings.</li>
+        <li>No selling, renting, or sharing of data with data brokers.</li>
+        <li>No use of data for creditworthiness, lending, or insurance decisions.</li>
+      </ul>
+
+      <h2>3. Permissions and why they are needed</h2>
+      <ul>
+        <li>
+          <strong>sidePanel</strong> — shows the scrape controls, preview, and
+          export button in Chrome’s side panel.
+        </li>
+        <li>
+          <strong>activeTab</strong> — lets the panel act on the directory tab
+          you are viewing when you press Start.
+        </li>
+        <li>
+          <strong>scripting</strong> — injects the scraper into a supported
+          directory tab that was already open before the extension was installed
+          or updated.
+        </li>
+        <li>
+          <strong>storage</strong> — keeps leads, settings, and license state in
+          your browser between sessions.
+        </li>
+        <li>
+          <strong>clutch.co, designrush.com, goodfirms.co</strong> — required to
+          read listing cards on those directory pages and, for DesignRush, to
+          resolve an agency’s public website from its profile page.
+        </li>
+        <li>
+          <strong>live.dodopayments.com</strong> — required to activate and
+          periodically revalidate a Pro license key.
+        </li>
+      </ul>
+
+      <h2>4. Legal bases (EEA, UK, and Switzerland)</h2>
+      <p>
+        Where data protection law requires a legal basis, we rely on:
+      </p>
+      <ul>
+        <li>
+          <strong>Contract</strong> — to activate, validate, and support a Pro
+          license you purchased.
+        </li>
+        <li>
+          <strong>Legitimate interests</strong> — to operate the extension you
+          installed and to keep license verification secure, balanced against
+          your rights.
+        </li>
+        <li>
+          <strong>Legal obligation</strong> — to keep records required by tax,
+          accounting, or consumer law, handled primarily by Dodo Payments as
+          merchant of record.
+        </li>
+      </ul>
+      <p>
+        Listing data is processed locally at your direction; we do not receive
+        it. You can stop processing at any time by not starting a scrape and by
+        clearing the stored data.
+      </p>
+
+      <h2>5. Sharing</h2>
+      <p>
+        We do not sell or share listing data. The only service provider involved
+        in the extension’s operation is Dodo Payments for checkout, license
+        activation, validation, refunds, and tax handling. We may also disclose
+        information if required by law or to protect legal rights, and in
+        connection with a transfer of the product, subject to this policy.
+      </p>
+
+      <h2>6. Retention</h2>
+      <ul>
+        <li>
+          <strong>Leads and settings</strong> remain in
+          <code>chrome.storage.local</code> until you press “Clear Data” or
+          remove the extension.
+        </li>
+        <li>
+          <strong>License state</strong> remains locally until you clear
+          extension data or remove the extension. Deactivating a device or
+          requesting deletion does not automatically clear it, so remove the
+          extension or clear its storage if you want it gone.
+        </li>
+        <li>
+          <strong>Purchase records</strong> are retained by Dodo Payments under
+          its privacy policy and applicable tax and accounting rules. We retain
+          support correspondence only as long as needed to resolve the request.
+        </li>
+      </ul>
+
+      <h2>7. Security</h2>
+      <p>
+        Leads never leave your browser, which limits exposure. License requests
+        use HTTPS. No method of transmission or storage is completely secure,
+        but we keep the extension’s permissions narrow and do not operate a
+        server that stores customer lead data.
+      </p>
+
+      <h2>8. Your rights</h2>
+      <p>
+        Depending on where you live, you may have rights to access, correct,
+        delete, restrict, or object to processing of your personal data, and to
+        data portability. Because listing data stays on your device, you can
+        exercise access and deletion directly with “Clear Data” and by removing
+        the extension. For license or purchase data, contact us at the address
+        above; we will route requests about payment records to Dodo Payments
+        where it is the controller. You may also complain to your local data
+        protection authority.
+      </p>
+      <p>
+        We do not use personal data for automated decision-making that produces
+        legal or similarly significant effects.
+      </p>
+
+      <h2>9. International transfers</h2>
+      <p>
+        Dodo Payments and its group companies may process data in countries
+        other than yours, using safeguards described in its privacy policy. We
+        do not transfer listing data because we never receive it.
+      </p>
+
+      <h2>10. Children</h2>
+      <p>
+        The extension is a business tool intended for users aged 18 and over. It
+        is not directed to children, and we do not knowingly collect personal
+        data from children.
+      </p>
+
+      <h2>11. Changes to this policy</h2>
+      <p>
+        We may update this policy when the extension’s features or legal
+        requirements change. The effective date above will change, and material
+        changes will be reflected in the Chrome Web Store listing or the
+        extension itself before they take effect.
+      </p>
+
+      <h2>12. Contact</h2>
+      <p>
+        listingfixsolutions<br />
+        Email:
+        <a href="mailto:victorkevlf@gmail.com">victorkevlf@gmail.com</a>
+      </p>
+
+      <footer>
+        <p>
+          Agency Lead Exporter is an independent tool. Clutch, DesignRush,
+          GoodFirms, Google Chrome, and Dodo Payments are trademarks of their
+          respective owners and do not sponsor or endorse this extension.
+        </p>
+        <p>
+          See also the
+          <a href="./terms-of-sale.html">Terms of Sale and Refunds</a>.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
