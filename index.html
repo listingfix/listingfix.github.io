@@ -32,9 +32,9 @@
         --soft: #f6f8fc;
         --soft-2: #eef2f9;
         --white: #ffffff;
-        --accent: #2563eb;
-        --accent-dark: #1d4ed8;
-        --accent-soft: #eaf1ff;
+        --accent: #c2410c;
+        --accent-dark: #9a3412;
+        --accent-soft: #fdf0e5;
         --green: #0f766e;
         --radius: 14px;
         --shadow-sm: 0 1px 2px rgba(13, 21, 38, 0.06);
@@ -152,7 +152,7 @@
         align-items: center;
         padding: 9px 16px;
         border-radius: 9px;
-        background: var(--ink);
+        background: var(--accent);
         color: #fff !important;
         font-size: 14px;
         font-weight: 600;
@@ -161,7 +161,7 @@
         transition: background 0.15s ease;
       }
       .header-cta:hover {
-        background: #1e2a44;
+        background: var(--accent-dark);
         color: #fff;
       }
 
@@ -310,11 +310,11 @@
         background: #fbfcfe;
       }
       .btn-primary {
-        background: var(--ink);
+        background: var(--accent);
         color: #fff;
       }
       .btn-primary:hover {
-        background: #1e2a44;
+        background: var(--accent-dark);
         color: #fff;
       }
       .hero-note {
@@ -422,8 +422,8 @@
         width: 30px;
         height: 30px;
         border-radius: 9px;
-        background: #f2f4f7;
-        color: var(--ink);
+        background: var(--accent-soft);
+        color: var(--accent-dark);
         font-size: 14px;
         font-weight: 700;
         margin-bottom: 16px;
@@ -454,8 +454,8 @@
         width: 34px;
         height: 34px;
         border-radius: 10px;
-        background: #f2f4f7;
-        color: var(--ink);
+        background: var(--accent-soft);
+        color: var(--accent);
         margin-bottom: 14px;
       }
       .card .icon svg {
@@ -522,7 +522,7 @@
         padding: 28px;
       }
       .plan.pro {
-        border-color: var(--ink);
+        border-color: #e9b794;
         position: relative;
       }
       .plan-tag {
@@ -534,7 +534,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #fff;
-        background: var(--ink);
+        background: var(--accent);
         border-radius: 999px;
         padding: 3px 10px;
       }
@@ -578,8 +578,8 @@
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        background: #f2f4f7;
-        box-shadow: inset 0 0 0 1px var(--line-strong);
+        background: var(--accent-soft);
+        box-shadow: inset 0 0 0 1px #f0cfb6;
       }
       .plan li::after {
         content: "";
@@ -588,8 +588,8 @@
         top: 11px;
         width: 5px;
         height: 2.5px;
-        border-left: 1.6px solid var(--ink);
-        border-bottom: 1.6px solid var(--ink);
+        border-left: 1.6px solid var(--accent-dark);
+        border-bottom: 1.6px solid var(--accent-dark);
         transform: rotate(-45deg);
       }
       .plan .btn {
@@ -833,8 +833,8 @@
             <div class="hero-shot">
               <img
                 src="./shots/hero-panel.png"
-                width="904"
-                height="1640"
+                width="1000"
+                height="1360"
                 alt="The Agency Lead Exporter side panel in Chrome, showing 128 collected agency leads with their source directory and a Download CSV button."
               />
             </div>
