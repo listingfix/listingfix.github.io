@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support — Agency Lead Exporter</title>
+    <meta
+      name="description"
+      content="Support for Agency Lead Exporter by listingfixsolutions: how to report a broken directory, fix an empty column, or sort out a licence key."
+    />
+    <link rel="icon" href="./lf-logo.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --text: #1c1f23;
+        --muted: #667287;
+        --line: #e6e2dd;
+        --soft: #fdf8f3;
+        --ink: #0d1526;
+        --accent: #c2410c;
+        --accent-dark: #9a3412;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 44px 24px 72px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+      .brand img {
+        display: block;
+      }
+      .brand small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 0 0 6px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      h2 {
+        font-size: 19px;
+        line-height: 1.3;
+        margin: 38px 0 8px;
+        color: var(--ink);
+      }
+      h3 {
+        font-size: 16px;
+        margin: 22px 0 4px;
+        color: var(--ink);
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      ul {
+        padding-left: 20px;
+        margin: 0 0 12px;
+      }
+      li + li {
+        margin-top: 5px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 26px;
+      }
+      .card {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin: 0 0 10px;
+      }
+      .card p:last-child {
+        margin: 0;
+      }
+      .quiet {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      a {
+        color: var(--accent);
+      }
+      a:hover {
+        color: var(--accent-dark);
+      }
+      code {
+        font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+      .notes {
+        border-left: 2px solid var(--line);
+        padding-left: 16px;
+      }
+      .notes h3 {
+        margin-top: 18px;
+      }
+      .notes h3:first-child {
+        margin-top: 0;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 46px;
+        padding-top: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="./">
+        <img src="./lf-logo.svg" alt="" width="26" height="26" />
+        <span>
+          listingfixsolutions
+          <small>Agency Lead Exporter</small>
+        </span>
+      </a>
+
+      <h1>Support</h1>
+      <p class="meta">Version 1.0.0 · This page is the fastest way to get a fix.</p>
+
+      <div class="card">
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:victorkevlf@gmail.com">victorkevlf@gmail.com</a>
+        </p>
+        <p class="quiet">
+          I am the person who writes this extension, so your message goes to me,
+          not to a ticket queue. I read everything and usually reply within two
+          business days.
+        </p>
+      </div>
+
+      <h2>Something broke while scraping</h2>
+      <p>
+        Clutch, GoodFirms and DesignRush change their page markup every few
+        months. When that happens a column can come out blank or the panel can
+        report that it found no leads, even though the page clearly has some.
+        That is my bug, not yours, and it is the main thing I maintain.
+      </p>
+      <p>If you can, include these in your email:</p>
+      <ul>
+        <li>the directory and the exact page URL you were on;</li>
+        <li>what the panel said, and whether Start or Download was the step that failed;</li>
+        <li>your Chrome version (open <code>chrome://version</code>);</li>
+        <li>a screenshot of the panel if the problem is visual.</li>
+      </ul>
+      <p>
+        Do not send me your scraped leads or your licence key. I do not need
+        either of them to fix a scraping problem.
+      </p>
+
+      <h2>An empty cell in the CSV</h2>
+      <p>
+        Usually not a bug. The directories do not all publish the same fields:
+        GoodFirms seldom lists an hourly rate, and some DesignRush profiles hide
+        the minimum project size behind a tab the extension does not open. An
+        empty cell means the directory did not publish that value on the page you
+        scraped, and nothing was guessed to fill it.
+      </p>
+
+      <h2>Start does nothing</h2>
+      <ul>
+        <li>
+          Open the directory's listing page first, in the same window, then press
+          Start. The extension acts on the tab you are looking at and refuses to
+          guess.
+        </li>
+        <li>
+          Reload the directory page once after installing or updating the
+          extension and try again.
+        </li>
+        <li>
+          If the tab is a Clutch, DesignRush or GoodFirms page you reached through
+          a search result that redirects elsewhere, check the address bar: the
+          extension only reads the three supported domains.
+        </li>
+      </ul>
+
+      <h2>Licence, payment and refunds</h2>
+      <ul>
+        <li>
+          <strong>The key never arrived.</strong> Check the spam folder for mail
+          from Dodo Payments first, then email me with the address you paid with
+          and I will resend it.
+        </li>
+        <li>
+          <strong>The key is rejected.</strong> Keys are case sensitive and are
+          issued per purchase. If you typed it by hand, paste it instead. Test
+          keys from Dodo's test mode do not work in the live extension.
+        </li>
+        <li>
+          <strong>All three activations are used.</strong> Reinstalling Chrome or
+          moving computer counts as a new activation. Email me and I will reset
+          them.
+        </li>
+        <li>
+          <strong>Refund.</strong> Ask within 14 days of purchase and I refund
+          through Dodo Payments; the key stops working when the refund clears.
+          The full wording is in the
+          <a href="./terms-of-sale.html">Terms of Sale and Refunds</a>.
+        </li>
+      </ul>
+
+      <h2>What the extension will not do</h2>
+      <ul>
+        <li>sign in to a directory, or read pages you cannot already see;</li>
+        <li>get past a paywall, CAPTCHA or bot check;</li>
+        <li>run on sites other than the three it lists;</li>
+        <li>
+          send your leads anywhere. They stay in your browser, and the only
+          outside request is licence verification with Dodo Payments.
+        </li>
+      </ul>
+
+      <h2 id="release-notes">Release notes</h2>
+      <div class="notes">
+        <h3>1.0.0 — 29 November 2026</h3>
+        <p>
+          First public release. Clutch, DesignRush and GoodFirms collection,
+          duplicate merging by website, 11-column CSV export, auto-pagination,
+          and the 25-row free / one-time Pro split.
+        </p>
+        <p class="quiet">
+          Known at launch: an agency listed on two directories with two different
+          website domains stays as two rows, because there is nothing reliable to
+          match on. Directory markup changes break a column until an update ships.
+        </p>
+      </div>
+
+      <h2>About this tool</h2>
+      <p>
+        listingfixsolutions is a one-person software shop. I built Agency Lead
+        Exporter while assembling agency prospect lists by hand: copying names
+        and websites out of Clutch, then finding the same agencies again on
+        GoodFirms and losing track of which rows I already had. The extension is
+        the tool I wanted then.
+      </p>
+      <p class="quiet">
+        Clutch, DesignRush, GoodFirms, Google Chrome and Dodo Payments are
+        trademarks of their respective owners and do not sponsor or endorse this
+        extension. Agency Lead Exporter is not affiliated with any of them.
+      </p>
+
+      <footer>
+        <nav aria-label="Site">
+          <a href="./">Home</a>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms-of-sale.html">Terms of Sale</a>
+          <a href="mailto:victorkevlf@gmail.com">Email</a>
+        </nav>
+        <p>Agency Lead Exporter, a product of listingfixsolutions.</p>
+      </footer>
+    </main>
+  </body>
+</html>
