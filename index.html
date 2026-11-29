@@ -3,20 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agency Lead Exporter — Clutch, GoodFirms and DesignRush leads to clean CSV</title>
+    <title>Agency Lead Exporter by listingfixsolutions — agency directories to clean CSV</title>
     <meta
       name="description"
-      content="A Chrome extension that turns Clutch, GoodFirms and DesignRush agency listings into a clean, deduplicated CSV. Free for up to 25 leads per export; Pro unlocks unlimited exports for a one-time US$29."
+      content="Agency Lead Exporter, by listingfixsolutions: a Chrome extension that turns Clutch, GoodFirms and DesignRush agency listings into a clean, deduplicated CSV. Free for up to 25 leads per export; Pro unlocks unlimited exports for a one-time US$29."
     />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Agency Lead Exporter — agency directories into one clean CSV" />
+    <meta property="og:site_name" content="listingfixsolutions" />
+    <meta
+      property="og:title"
+      content="Agency Lead Exporter by listingfixsolutions — agency directories into one clean CSV"
+    />
     <meta
       property="og:description"
       content="Collect agency leads from Clutch, GoodFirms and DesignRush in your browser. Deduplicated, 11 columns, downloaded as a CSV. No account, no server."
     />
     <meta property="og:image" content="https://listingfix.github.io/shots/01-collect-and-dedupe.png" />
-    <link rel="icon" href="icon128.png" />
+    <link rel="icon" href="./lf-logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon128.png" />
     <style>
       :root {
         --ink: #0d1526;
@@ -117,15 +122,15 @@
         gap: 10px;
         color: var(--ink);
         font-weight: 650;
-        font-size: 15.5px;
-        letter-spacing: -0.012em;
+        font-size: 16px;
+        letter-spacing: -0.015em;
         text-decoration: none;
         white-space: nowrap;
       }
-      .brand img {
-        width: 28px;
-        height: 28px;
-        border-radius: 7px;
+      .brand-logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
         display: block;
       }
       nav.top {
@@ -162,11 +167,9 @@
 
       /* -------------------------------- hero -------------------------------- */
       .hero {
-        padding: 64px 0 56px;
+        padding: 72px 0 64px;
         border-bottom: 1px solid var(--line);
-        background:
-          radial-gradient(900px 420px at 78% -10%, #eef4ff 0%, rgba(255, 255, 255, 0) 70%),
-          var(--white);
+        background: var(--white);
       }
       .hero-grid {
         display: grid;
@@ -174,26 +177,33 @@
         gap: 64px;
         align-items: center;
       }
-      .eyebrow {
+      .product-lockup {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        font-size: 12.5px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--accent-dark);
-        background: var(--accent-soft);
-        border: 1px solid #d8e4ff;
+        gap: 12px;
+        padding: 7px 16px 7px 7px;
+        border: 1px solid var(--line);
         border-radius: 999px;
-        padding: 5px 12px;
-        margin-bottom: 22px;
+        margin-bottom: 24px;
       }
-      .eyebrow .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
+      .product-lockup img {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: block;
+      }
+      .product-lockup .product-name {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 650;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .product-lockup .product-by {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.3;
       }
       h1 {
         font-size: clamp(34px, 4.1vw, 50px);
@@ -300,11 +310,11 @@
         background: #fbfcfe;
       }
       .btn-primary {
-        background: var(--accent);
+        background: var(--ink);
         color: #fff;
       }
       .btn-primary:hover {
-        background: var(--accent-dark);
+        background: #1e2a44;
         color: #fff;
       }
       .hero-note {
@@ -321,17 +331,8 @@
         display: flex;
         justify-content: center;
       }
-      .hero-visual::before {
-        content: "";
-        position: absolute;
-        inset: 6% -4% -2% -4%;
-        background: linear-gradient(150deg, #edf3ff 0%, #f7f9ff 55%, #f2f5fb 100%);
-        border-radius: 26px;
-        z-index: 0;
-      }
       .hero-shot {
         position: relative;
-        z-index: 1;
         width: min(100%, 402px);
         border-radius: 16px;
         border: 1px solid var(--line);
@@ -377,7 +378,7 @@
         padding: 78px 0;
       }
       section.block.tinted {
-        background: var(--soft);
+        background: var(--white);
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
       }
@@ -386,11 +387,11 @@
         margin-bottom: 40px;
       }
       .kicker {
-        font-size: 12.5px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--accent);
+        color: var(--muted);
         margin-bottom: 12px;
       }
       h2 {
@@ -414,7 +415,6 @@
         border: 1px solid var(--line);
         border-radius: var(--radius);
         padding: 26px 24px;
-        box-shadow: var(--shadow-sm);
       }
       .step-num {
         display: inline-grid;
@@ -422,8 +422,8 @@
         width: 30px;
         height: 30px;
         border-radius: 9px;
-        background: var(--accent-soft);
-        color: var(--accent-dark);
+        background: #f2f4f7;
+        color: var(--ink);
         font-size: 14px;
         font-weight: 700;
         margin-bottom: 16px;
@@ -454,8 +454,8 @@
         width: 34px;
         height: 34px;
         border-radius: 10px;
-        background: var(--accent-soft);
-        color: var(--accent-dark);
+        background: #f2f4f7;
+        color: var(--ink);
         margin-bottom: 14px;
       }
       .card .icon svg {
@@ -522,8 +522,7 @@
         padding: 28px;
       }
       .plan.pro {
-        border-color: #bfd3fb;
-        box-shadow: 0 0 0 1px #bfd3fb inset, var(--shadow-md);
+        border-color: var(--ink);
         position: relative;
       }
       .plan-tag {
@@ -531,11 +530,11 @@
         top: -11px;
         left: 28px;
         font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
+        font-weight: 650;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #fff;
-        background: var(--accent);
+        background: var(--ink);
         border-radius: 999px;
         padding: 3px 10px;
       }
@@ -579,8 +578,8 @@
         width: 14px;
         height: 14px;
         border-radius: 50%;
-        background: var(--accent-soft);
-        box-shadow: inset 0 0 0 1px #c7d7f7;
+        background: #f2f4f7;
+        box-shadow: inset 0 0 0 1px var(--line-strong);
       }
       .plan li::after {
         content: "";
@@ -589,8 +588,8 @@
         top: 11px;
         width: 5px;
         height: 2.5px;
-        border-left: 1.6px solid var(--accent-dark);
-        border-bottom: 1.6px solid var(--accent-dark);
+        border-left: 1.6px solid var(--ink);
+        border-bottom: 1.6px solid var(--ink);
         transform: rotate(-45deg);
       }
       .plan .btn {
@@ -666,8 +665,9 @@
       }
       footer .brand {
         margin-bottom: 10px;
+        font-size: 15px;
       }
-      footer .brand img {
+      footer .brand-logo {
         width: 24px;
         height: 24px;
         border-radius: 6px;
@@ -747,7 +747,7 @@
         .brand {
           font-size: 14.5px;
         }
-        .brand img {
+        .brand-logo {
           width: 26px;
           height: 26px;
         }
@@ -769,8 +769,8 @@
     <header class="site">
       <div class="wrap">
         <a class="brand" href="./">
-          <img src="icon128.png" alt="" width="28" height="28" />
-          Agency Lead Exporter
+          <img class="brand-logo" src="./lf-logo.svg" alt="" width="30" height="30" />
+          listingfixsolutions
         </a>
         <nav class="top" aria-label="Sections">
           <a href="#how">How it works</a>
@@ -787,7 +787,13 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
-            <span class="eyebrow"><span class="dot"></span> Chrome extension</span>
+            <div class="product-lockup">
+              <img src="icon128.png" alt="" width="32" height="32" />
+              <span>
+                <span class="product-name">Agency Lead Exporter</span>
+                <span class="product-by">by listingfixsolutions</span>
+              </span>
+            </div>
             <h1>Agency leads from three directories, in one clean CSV.</h1>
             <p class="lede">
               Agency Lead Exporter reads the Clutch, GoodFirms and DesignRush
@@ -1090,9 +1096,10 @@
             </div>
           </div>
           <p class="pricing-note">
-            Checkout, payment processing, tax and licence delivery are handled by
-            Dodo Payments as merchant of record. Your licence key arrives by email;
-            paste it into the extension's “Enter License Key” field. Read the
+            Sold by listingfixsolutions. Checkout, payment processing, tax and
+            licence delivery are handled by Dodo Payments as merchant of record.
+            Your licence key arrives by email; paste it into the extension's
+            “Enter License Key” field. Read the
             <a href="./terms-of-sale.html">Terms of Sale and Refunds</a>.
           </p>
         </div>
@@ -1165,9 +1172,10 @@
                 Is this affiliated with Clutch, GoodFirms or DesignRush?
               </summary>
               <p>
-                No. It is an independent tool that reads pages you can already see.
-                Those directories, Google Chrome and Dodo Payments are trademarks
-                of their respective owners and do not sponsor or endorse it.
+                No. Agency Lead Exporter is an independent tool by
+                listingfixsolutions that reads pages you can already see. Those
+                directories, Google Chrome and Dodo Payments are trademarks of
+                their respective owners and do not sponsor or endorse it.
               </p>
             </details>
           </div>
@@ -1180,10 +1188,10 @@
         <div class="cols">
           <div>
             <a class="brand" href="./">
-              <img src="icon128.png" alt="" width="24" height="24" />
-              Agency Lead Exporter
+              <img class="brand-logo" src="./lf-logo.svg" alt="" width="24" height="24" />
+              listingfixsolutions
             </a>
-            <div>An independent tool by listingfixsolutions.</div>
+            <div>Agency Lead Exporter — a product of listingfixsolutions.</div>
           </div>
           <nav aria-label="Legal">
             <a href="./privacy-policy.html">Privacy Policy</a>
