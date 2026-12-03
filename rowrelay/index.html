@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RowRelay — Stop copying spreadsheet rows into web forms</title>
+    <meta
+      name="description"
+      content="Import a spreadsheet, map website fields once, and process records with reliable verification and recovery. Local-first Chrome extension."
+    />
+    <link rel="canonical" href="https://listingfix.github.io/rowrelay/" />
+    <link rel="icon" type="image/png" href="assets/icons/icon128.png" />
+    <link rel="apple-touch-icon" href="assets/icons/icon128.png" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RowRelay" />
+    <meta property="og:title" content="RowRelay — Stop copying spreadsheet rows into web forms" />
+    <meta
+      property="og:description"
+      content="Import a spreadsheet, map website fields once, and process records with reliable verification and recovery. Local-first Chrome extension."
+    />
+    <meta property="og:url" content="https://listingfix.github.io/rowrelay/" />
+    <meta property="og:image" content="https://listingfix.github.io/rowrelay/assets/rowrelay.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="assets/ui/tokens.css" />
+    <link rel="stylesheet" href="assets/ui/components.css" />
+    <style>
+      :root { --wrap: 1080px; }
+      body { background: var(--rp-surface); }
+      .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+      header.site { border-bottom: 1px solid var(--rp-border); position: sticky; top: 0; background: color-mix(in srgb, var(--rp-surface) 92%, transparent); backdrop-filter: blur(8px); z-index: 20; }
+      .site-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; }
+      .brand small { display: block; font-size: 10.5px; font-weight: 450; color: var(--rp-text-3); letter-spacing: 0; }
+      nav.site a { color: var(--rp-text-2); font-size: 13px; margin-left: 20px; }
+      nav.site a:hover { color: var(--rp-text); text-decoration: none; }
+      .hero { padding: 72px 0 56px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rp-blue); }
+      h1.hero-title { font-size: clamp(32px, 4.4vw, 50px); line-height: 1.06; letter-spacing: -0.03em; margin: 16px 0 18px; }
+      .hero-sub { font-size: 17px; line-height: 1.55; color: var(--rp-text-2); max-width: 46ch; }
+      .hero-actions { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; align-items: center; }
+      .fine { font-size: 12px; color: var(--rp-text-3); margin-top: 14px; }
+      .mock { border: 1px solid var(--rp-border); border-radius: 14px; background: var(--rp-bg); box-shadow: var(--rp-shadow-md); overflow: hidden; }
+      .mock__bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--rp-border); background: var(--rp-surface-2); }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rp-border-strong); }
+      .mock__title { font-size: 11px; color: var(--rp-text-2); margin-left: 6px; }
+      .mock__body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+      .mock__row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mock__cell { border: 1px solid var(--rp-border); background: var(--rp-surface); border-radius: 7px; padding: 8px 9px; }
+      .mock__key { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rp-text-3); font-weight: 600; }
+      .mock__val { font-size: 12px; font-weight: 500; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mock__flow { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+      .mock__pill { font-size: 10.5px; padding: 3px 7px; border-radius: 5px; border: 1px solid var(--rp-border); color: var(--rp-text-2); background: var(--rp-surface); }
+      .mock__pill--ok { border-color: var(--rp-success-border); background: var(--rp-success-soft); color: var(--rp-success); font-weight: 600; }
+      .mock__pill--warn { border-color: var(--rp-warning-border); background: var(--rp-warning-soft); color: var(--rp-warning); font-weight: 600; }
+      section { padding: 64px 0; border-top: 1px solid var(--rp-border); }
+      h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 10px; }
+      .lede { color: var(--rp-text-2); font-size: 15px; max-width: 60ch; line-height: 1.6; }
+      .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+      .step-card { border: 1px solid var(--rp-border); border-radius: 12px; padding: 18px; background: var(--rp-bg); }
+      .step-num { font-family: var(--rp-font-mono); font-size: 11px; color: var(--rp-blue); font-weight: 600; }
+      .step-card h3 { font-size: 15px; margin: 8px 0 6px; }
+      .step-card p { font-size: 13px; color: var(--rp-text-2); line-height: 1.55; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+      .feature { border: 1px solid var(--rp-border); border-radius: 12px; padding: 16px; }
+      .feature h3 { font-size: 14px; margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+      .feature p { font-size: 13px; color: var(--rp-text-2); line-height: 1.55; }
+      .table-simple { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; }
+      .table-simple th, .table-simple td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--rp-border); }
+      .table-simple th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rp-text-2); }
+      .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+      .price { border: 1px solid var(--rp-border); border-radius: 12px; padding: 18px; background: var(--rp-bg); }
+      .price--featured { border-color: var(--rp-blue); box-shadow: 0 0 0 1px var(--rp-blue); }
+      .price h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rp-text-2); }
+      .price .amount { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 2px; }
+      .price ul { margin: 14px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--rp-text-2); display: flex; flex-direction: column; gap: 5px; }
+      .badge-note { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--rp-warning); background: var(--rp-warning-soft); border: 1px solid var(--rp-warning-border); padding: 4px 8px; border-radius: 6px; }
+      footer.site { padding: 34px 0; border-top: 1px solid var(--rp-border); color: var(--rp-text-3); font-size: 12px; }
+      .foot-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .note { border-left: 2px solid var(--rp-border-strong); padding-left: 14px; color: var(--rp-text-2); font-size: 12.5px; line-height: 1.6; }
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: minmax(0, 1fr); padding-top: 48px; gap: 32px; }
+        .steps3, .pricing, .grid2 { grid-template-columns: minmax(0, 1fr); }
+        nav.site { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap site-inner">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#2563EB" />
+            <rect x="7.4" y="7.4" width="10.4" height="10.4" rx="2.6" stroke="#fff" stroke-width="2.4" />
+            <rect x="14.2" y="14.2" width="10.4" height="10.4" rx="2.6" stroke="#fff" stroke-width="2.4" />
+          </svg>
+          <span>RowRelay<small>by listingfixsolutions</small></span>
+        </div>
+        <nav class="site">
+          <a href="#how">How it works</a>
+          <a href="#reliability">Reliability</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#pricing">Pricing</a>
+          <a href="demo.html">Practice form</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" style="border-top: 0">
+        <div>
+          <span class="eyebrow">Chrome extension · local-first</span>
+          <h1 class="hero-title">Stop copying spreadsheet rows into web forms.</h1>
+          <p class="hero-sub">
+            Import your spreadsheet, map website fields once, and process records with reliable
+            verification and recovery. You always know which records were saved — and which need a
+            second look.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="#install">Add to Chrome</a>
+            <a class="btn btn--lg" href="#how">See how it works</a>
+          </div>
+          <p class="fine">
+            No account. No spreadsheet uploads. Free tier includes validation, duplicate protection and crash recovery.
+          </p>
+        </div>
+
+        <div class="mock" aria-label="Illustration of the RowRelay workflow, not a screenshot">
+          <div class="mock__bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="mock__title">supplier-intake.csv · 8 records</span>
+          </div>
+          <div class="mock__body">
+            <div class="mock__row">
+              <div class="mock__cell"><div class="mock__key">Full name</div><div class="mock__val">Grace Hopper</div></div>
+              <div class="mock__cell"><div class="mock__key">Email</div><div class="mock__val">grace@pilotops.io</div></div>
+              <div class="mock__cell"><div class="mock__key">Company</div><div class="mock__val">Pilot Operations</div></div>
+              <div class="mock__cell"><div class="mock__key">Phone</div><div class="mock__val">+1 415 555 0142</div></div>
+            </div>
+            <div class="mock__flow">
+              <span class="mock__pill">Record 3 of 8</span>
+              <span class="mock__pill">Verifying…</span>
+              <span class="mock__pill mock__pill--ok">Verified</span>
+              <span class="mock__pill mock__pill--warn">Needs review</span>
+            </div>
+            <div class="mock__cell" style="background: var(--rp-surface-2)">
+              <div class="mock__key">Success indicator</div>
+              <div class="mock__val" style="font-family: var(--rp-font-mono); font-size: 11px">#success · “Thank you for your submission”</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2>Three steps, one repeatable workflow</h2>
+        <p class="lede">
+          RowRelay is built for one job: moving rows from a spreadsheet into a website form that has no
+          bulk import of its own. Everything else is in service of doing that reliably.
+        </p>
+        <div class="steps3">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Import and map</h3>
+            <p>
+              CSV or XLSX, parsed on your device. Header detection, column exclusions and a preview.
+              Then read the form's fields and connect them to your columns.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Validate before you submit</h3>
+            <p>
+              Missing required values, invalid emails, numbers and dates, dropdown options that do not
+              exist, and duplicate rows are caught before anything is submitted.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Run with proof</h3>
+            <p>
+              Assisted mode fills a record and waits for you to submit it. Verification checks the
+              success indicator you configured. Results are recorded per record.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reliability">
+        <h2>Reliability is the product</h2>
+        <p class="lede">
+          Ordinary autofill disappears when the page re-renders or the browser restarts. RowRelay
+          treats every submission as something that must be proven.
+        </p>
+        <div class="grid2">
+          <div class="feature">
+            <h3>Verified, failed, or needs review</h3>
+            <p>
+              A clicked button is not proof. RowRelay looks for your success message, success element or
+              URL change. If it cannot prove the outcome, the record is marked "Needs review" — never
+              "success".
+            </p>
+          </div>
+          <div class="feature">
+            <h3>No blind retries</h3>
+            <p>
+              Uncertain submissions are set aside for reconciliation. Retrying is an explicit decision, so
+              you do not create duplicate records in the system you are feeding.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Checkpointed runs</h3>
+            <p>
+              Progress is saved locally after every transition. If Chrome closes mid-batch, completed
+              records are preserved and the in-flight record is flagged for review.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Duplicate protection</h3>
+            <p>
+              Choose the columns that identify a record. Records already verified on the same website are
+              skipped in later runs, with the reason recorded.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Framework-aware filling</h3>
+            <p>
+              Values are written through native setters and followed by input, change and blur events, so
+              React, Vue and Angular forms keep the value. Every field is read back and checked.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Auditable history</h3>
+            <p>
+              Each run keeps per-record status, attempts and evidence. Export a CSV report or delete a run.
+              History lives in your browser, not on a server.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <h2>Your spreadsheet stays yours</h2>
+        <p class="lede">
+          RowRelay has no mandatory backend, no analytics and no account. Files are parsed and stored in your
+          browser. It reads a page only when you ask it to.
+        </p>
+        <table class="table-simple">
+          <thead>
+            <tr><th>What</th><th>Where it goes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Spreadsheet rows</td><td>IndexedDB in your browser</td></tr>
+            <tr><td>Mapping profiles and settings</td><td>Chrome local extension storage</td></tr>
+            <tr><td>Run results and evidence</td><td>IndexedDB in your browser</td></tr>
+            <tr><td>Form values on submit</td><td>Only the website you are filling, as if typed by hand</td></tr>
+            <tr><td>Anything to the developer</td><td>Nothing</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top: 18px">
+          Password, card and one-time-code fields are excluded by design. RowRelay does not bypass
+          CAPTCHA, MFA or bot protection, and it does not claim compatibility with every website.
+        </p>
+      </section>
+
+      <section id="pricing">
+        <h2>Transparent pricing, still in beta</h2>
+        <p class="lede">
+          The free tier is meant to be genuinely useful. Pro exists for heavier batches and automatic
+          submission — and it is not on sale yet.
+        </p>
+        <span class="badge-note">Beta · no payment is collected today</span>
+        <div class="pricing">
+          <div class="price">
+            <h3>Free</h3>
+            <div class="amount">$0</div>
+            <p class="fine" style="margin-top: 0">For trying the workflow on real work.</p>
+            <ul>
+              <li>CSV and XLSX import</li>
+              <li>Manual mapping and suggestions</li>
+              <li>Pre-submission validation</li>
+              <li>Assisted execution</li>
+              <li>Duplicate protection, crash recovery</li>
+              <li>25 records per run, 1 profile</li>
+            </ul>
+          </div>
+          <div class="price price--featured">
+            <h3>Pro</h3>
+            <div class="amount">$9<span style="font-size: 13px; font-weight: 500; color: var(--rp-text-2)"> / month</span></div>
+            <p class="fine" style="margin-top: 0">Planned · subject to validation.</p>
+            <ul>
+              <li>Controlled automatic submission</li>
+              <li>Unlimited mapping profiles</li>
+              <li>Up to 2,000 records per run</li>
+              <li>Longer history retention</li>
+              <li>CSV execution reports</li>
+            </ul>
+          </div>
+          <div class="price">
+            <h3>Lifetime</h3>
+            <div class="amount">$59</div>
+            <p class="fine" style="margin-top: 0">Planned one-time option.</p>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>One payment, no subscription</li>
+              <li>Same local-first architecture</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note" style="margin-top: 16px">
+          Prices are hypotheses, not commitments. Reliability features are never held back to force an upgrade.
+        </p>
+      </section>
+
+      <section id="install">
+        <h2>Install RowRelay</h2>
+        <p class="lede">
+          RowRelay is distributed through the Chrome Web Store. During the beta, you can also load the
+          unpacked build from the repository.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="#">Chrome Web Store listing</a>
+          <a class="btn btn--lg" href="demo.html">Try the practice form</a>
+        </div>
+        <p class="fine">Requires Chrome 116 or newer. No account required.</p>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap foot-inner">
+        <span>© 2026 RowRelay · Less copying. More completing.</span>
+        <span>
+          <a href="demo.html">Practice form</a> ·
+          <a href="privacy.html">Privacy policy</a> ·
+          <a href="https://listingfix.github.io/">listingfixsolutions</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

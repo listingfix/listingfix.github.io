@@ -1,0 +1,129 @@
+/* RowRelay design tokens — PRECISION BLUE · Modern Operational Minimalism */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --rp-blue: #2563eb;
+  --rp-blue-hover: #1d4ed8;
+  --rp-blue-active: #1e40af;
+  --rp-blue-soft: #eff6ff;
+  --rp-blue-ring: rgba(37, 99, 235, 0.32);
+  --rp-navy: #0f172a;
+
+  /* Surfaces */
+  --rp-bg: #f8fafc;
+  --rp-surface: #ffffff;
+  --rp-surface-2: #f1f5f9;
+  --rp-surface-3: #e9eef5;
+  --rp-overlay: rgba(15, 23, 42, 0.42);
+
+  /* Text */
+  --rp-text: #0f172a;
+  --rp-text-2: #64748b;
+  --rp-text-3: #94a3b8;
+  --rp-text-inverse: #f8fafc;
+
+  /* Lines */
+  --rp-border: #e2e8f0;
+  --rp-border-strong: #cbd5e1;
+
+  /* Status (used only for real state) */
+  --rp-success: #16a34a;
+  --rp-success-soft: #ecfdf3;
+  --rp-success-border: #bbf7d0;
+  --rp-warning: #d97706;
+  --rp-warning-soft: #fffbeb;
+  --rp-warning-border: #fde68a;
+  --rp-error: #dc2626;
+  --rp-error-soft: #fef2f2;
+  --rp-error-border: #fecaca;
+  --rp-info-soft: #eff6ff;
+  --rp-info-border: #bfdbfe;
+
+  /* Radii */
+  --rp-radius-xs: 4px;
+  --rp-radius-sm: 6px;
+  --rp-radius: 8px;
+  --rp-radius-lg: 12px;
+  --rp-radius-xl: 16px;
+
+  /* 8px spacing system */
+  --rp-space-1: 4px;
+  --rp-space-2: 8px;
+  --rp-space-3: 12px;
+  --rp-space-4: 16px;
+  --rp-space-5: 20px;
+  --rp-space-6: 24px;
+  --rp-space-7: 32px;
+  --rp-space-8: 40px;
+  --rp-space-9: 48px;
+
+  /* Type */
+  --rp-font-sans: "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rp-font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --rp-text-xs: 11px;
+  --rp-text-sm: 12.5px;
+  --rp-text-base: 13.5px;
+  --rp-text-md: 15px;
+  --rp-text-lg: 18px;
+  --rp-text-xl: 22px;
+
+  /* Elevation */
+  --rp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --rp-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --rp-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --rp-shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.18);
+
+  --rp-focus-ring: 0 0 0 3px var(--rp-blue-ring);
+  --rp-transition: 120ms ease;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --rp-blue: #3b82f6;
+  --rp-blue-hover: #60a5fa;
+  --rp-blue-active: #2563eb;
+  --rp-blue-soft: rgba(59, 130, 246, 0.14);
+  --rp-blue-ring: rgba(96, 165, 250, 0.36);
+
+  --rp-bg: #0b1220;
+  --rp-surface: #111a2b;
+  --rp-surface-2: #162034;
+  --rp-surface-3: #1d2942;
+  --rp-overlay: rgba(3, 7, 18, 0.66);
+
+  --rp-text: #e8eef9;
+  --rp-text-2: #97a6bf;
+  --rp-text-3: #6d7d97;
+  --rp-text-inverse: #0b1220;
+
+  --rp-border: #22304a;
+  --rp-border-strong: #2f405e;
+
+  --rp-success: #4ade80;
+  --rp-success-soft: rgba(34, 197, 94, 0.14);
+  --rp-success-border: rgba(34, 197, 94, 0.34);
+  --rp-warning: #fbbf24;
+  --rp-warning-soft: rgba(245, 158, 11, 0.14);
+  --rp-warning-border: rgba(245, 158, 11, 0.34);
+  --rp-error: #f87171;
+  --rp-error-soft: rgba(239, 68, 68, 0.14);
+  --rp-error-border: rgba(239, 68, 68, 0.34);
+  --rp-info-soft: rgba(59, 130, 246, 0.14);
+  --rp-info-border: rgba(59, 130, 246, 0.32);
+
+  --rp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --rp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --rp-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --rp-shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rp-transition: 0ms;
+  }
+}

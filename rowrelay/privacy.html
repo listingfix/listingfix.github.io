@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RowRelay — Privacy policy</title>
+    <meta
+      name="description"
+      content="How RowRelay handles spreadsheet data, licence checks and on-device Smart Scan. Local-first, no analytics, no spreadsheet uploads."
+    />
+    <link rel="canonical" href="https://listingfix.github.io/rowrelay/privacy.html" />
+    <link rel="icon" type="image/png" href="assets/icons/icon128.png" />
+    <style>
+      :root { --blue: #2563eb; --navy: #0f172a; --slate: #64748b; --line: #e2e8f0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 15px/1.6 Inter, system-ui, -apple-system, sans-serif; color: var(--navy); background: #f8fafc; }
+      .wrap { max-width: 760px; margin: 56px auto; padding: 0 20px 64px; }
+      .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); }
+      .tag span { width: 8px; height: 8px; border-radius: 3px; background: var(--blue); }
+      h1 { font-size: 30px; line-height: 1.2; margin: 12px 0 6px; letter-spacing: -0.02em; }
+      h2 { font-size: 19px; margin: 36px 0 10px; letter-spacing: -0.01em; }
+      p, li { color: #1e293b; }
+      .meta { color: var(--slate); font-size: 13px; margin: 0; }
+      .meta strong { color: var(--navy); }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-top: 20px; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+      th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+      th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); }
+      tr:last-child td { border-bottom: 0; }
+      code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef2f7; padding: 2px 5px; border-radius: 4px; }
+      a { color: var(--blue); }
+      footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--slate); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      @media (max-width: 560px) { table, thead, tbody, th, td, tr { display: block; } thead { display: none; } td { border-bottom: 0; padding: 4px 0; } tr { padding: 10px 0; border-bottom: 1px solid var(--line); } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="tag"><span></span> Legal</div>
+      <h1>RowRelay privacy policy</h1>
+      <p class="meta">
+        <strong>Last updated:</strong> 3 December 2026 &nbsp;·&nbsp;
+        <strong>Applies to:</strong> RowRelay Chrome extension, version 0.2.0
+      </p>
+
+      <p>
+        RowRelay is a browser extension that fills web forms from spreadsheet records. This policy describes exactly what
+        the extension does with data. It is written to match the code in the project repository.
+      </p>
+
+      <div class="card">
+        <h2 style="margin-top: 0">Summary</h2>
+        <ul>
+          <li>RowRelay has no account system and no analytics.</li>
+          <li>Your spreadsheets, mappings and results stay in your browser.</li>
+          <li>RowRelay reads a web page only after you explicitly ask it to.</li>
+          <li>
+            Optional Pro licences are the only network feature: a licence key and a device name are checked with Dodo
+            Payments. Spreadsheet data is never sent.
+          </li>
+          <li>
+            Pro Smart Scan uses Chrome’s built-in Gemini Nano model on your device. It processes only ambiguous field
+            labels, options and nearby question text; input values, passwords, payment fields, field names and page HTML
+            are excluded. No AI request is sent to RowRelay or a third party.
+          </li>
+          <li>Nothing is sold or shared beyond the licence check.</li>
+        </ul>
+      </div>
+
+      <h2>What RowRelay stores, and where</h2>
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Storage</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Imported spreadsheet rows</td><td>IndexedDB, in your browser profile</td><td>Filling forms and showing previews</td></tr>
+          <tr><td>Column → field mappings (profiles)</td><td><code>chrome.storage.local</code></td><td>Reusing a mapping on the same website</td></tr>
+          <tr><td>Execution records (status, attempts, evidence)</td><td>IndexedDB</td><td>Results, retry, audit, CSV reports</td></tr>
+          <tr><td>Settings, usage counters, onboarding state</td><td><code>chrome.storage.local</code></td><td>Remembering your preferences</td></tr>
+          <tr><td>Active run checkpoint</td><td><code>chrome.storage.local</code></td><td>Resuming or reconciling after an interruption</td></tr>
+          <tr><td>Smart Scan label suggestions</td><td><code>chrome.storage.local</code>, capped cache</td><td>Reusing an on-device review for the same form structure; contains suggested labels only, never page values or prompts</td></tr>
+        </tbody>
+      </table>
+      <p>
+        This data is stored only on the device where you use RowRelay. Uninstalling the extension or using
+        <strong>Settings → Delete all data</strong> removes it.
+      </p>
+
+      <h2>What RowRelay sends</h2>
+      <p>By default, nothing. The extension makes no network requests for form filling:</p>
+      <ul>
+        <li>No file uploads.</li>
+        <li>
+          No remote AI or API calls. Pro Smart Scan runs locally through Chrome’s built-in Prompt API and Gemini Nano;
+          after the model download, inference does not require a network connection.
+        </li>
+        <li>No analytics, crash reporting, or telemetry.</li>
+        <li>No advertising or tracking identifiers.</li>
+        <li>No remote code: all executable code is packaged with the extension.</li>
+      </ul>
+      <p>
+        The one exception is optional Pro licensing. If this build is configured for licensing and you click
+        <strong>Activate</strong>, <strong>Check status</strong>, <strong>Deactivate</strong> or a buy button, the
+        extension sends the licence key and a device name (“RowRelay Chrome extension”) to the RowRelay licence service,
+        which asks <strong>Dodo Payments</strong> whether the key is active. Dodo also handles checkout and receipts, so
+        their privacy policy applies to the purchase itself. No spreadsheet rows, mappings, submission results, page
+        contents or browsing data are included in that request.
+      </p>
+      <p>
+        When you submit a form, the values you approved are sent to <strong>that website</strong> by the website itself,
+        exactly as if you had typed them. That website's own privacy policy applies to what it does with the data.
+      </p>
+      <p>
+        Smart Scan is optional and Pro-only. If you enable it, RowRelay asks Chrome for the local model and sends it a
+        compact list of ambiguous field labels, options and nearby question text. The model returns suggested labels,
+        which RowRelay validates and marks in the mapping table. RowRelay does not send field values, passwords, payment
+        fields, hidden inputs, field names, page HTML, URLs or browsing data to the model or to any server.
+      </p>
+
+      <h2>What RowRelay reads</h2>
+      <p>
+        RowRelay reads page content only after you click <strong>Read page fields</strong> (in the popup or workspace) or
+        start a run on a tab where you granted access:
+      </p>
+      <ul>
+        <li>Form controls (inputs, textareas, selects, radios, checkboxes), their labels, names, ids, placeholders, types and options.</li>
+        <li>
+          Nearby question and section text for ambiguous fields when Pro Smart Scan is enabled. This context is sanitized
+          to remove control values before being passed to the local model.
+        </li>
+        <li>The page URL and title (to identify the site and confirm navigation).</li>
+        <li>Visible page text and DOM changes while verifying a submission (to look for the success indicator you configured).</li>
+      </ul>
+      <p>RowRelay does <strong>not</strong> read:</p>
+      <ul>
+        <li>
+          Password fields, payment card fields, CVV/CVC, SSN, one-time codes, PINs, IBAN or account numbers. These are
+          excluded from detection and never filled.
+        </li>
+        <li>Cookies, authentication tokens, browsing history, other tabs' contents.</li>
+        <li>Clipboard content (the copy button writes to the clipboard only when you click it).</li>
+      </ul>
+      <p>
+        RowRelay does not attempt to bypass CAPTCHA, multi-factor authentication, bot protection, rate limits or any other
+        access control.
+      </p>
+
+      <h2>Permissions</h2>
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>activeTab</code></td><td>Access the current tab after you click the RowRelay toolbar icon.</td></tr>
+          <tr><td><code>scripting</code></td><td>Inject the form-filling script on demand into that tab.</td></tr>
+          <tr><td><code>storage</code></td><td>Save settings, profiles and the run checkpoint locally.</td></tr>
+          <tr><td><code>sidePanel</code></td><td>Display the workspace next to the page.</td></tr>
+          <tr><td><code>alarms</code></td><td>Resume or recover a long run after Chrome suspends the extension.</td></tr>
+          <tr><td>Optional site access</td><td>Requested per site, only if you choose “Keep access”, so runs survive page reloads.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Licensing data</h2>
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Where</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Licence key, plan, device instance id, last check time</td><td><code>chrome.storage.local</code></td><td>Keeping Pro unlocked and avoiding repeated checks</td></tr>
+          <tr><td>Licence key + device name</td><td>Sent to the RowRelay licence Worker (Cloudflare) and Dodo Payments on activation/validation</td><td>Confirming the purchase is active</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>
+          The licence record is deleted when you click <strong>Deactivate this device</strong>, delete all local data, or
+          uninstall the extension.
+        </li>
+        <li>
+          If the licence service is unreachable, the last verified result continues to work offline (with a 14-day grace
+          after a stated expiry). Form filling never depends on it.
+        </li>
+        <li>The Worker caches the Dodo result for up to 5 minutes and stores no customer database. It does not log licence keys.</li>
+        <li>Dodo Payments acts as merchant of record and processes the payment and the receipt email under its own privacy policy.</li>
+      </ul>
+
+      <h2>Data retention</h2>
+      <ul>
+        <li>History is kept locally until you delete it. On the free plan, the UI offers to prune runs older than 7 days; Pro extends that window.</li>
+        <li>
+          Settings → <strong>Delete all local data</strong> removes all datasets, profiles, runs, results, counters and the
+          Smart Scan suggestion cache immediately.
+        </li>
+        <li>Individual runs can be deleted from Results or History.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>RowRelay is a productivity tool for business data entry. It is not directed at children under 13.</p>
+
+      <h2>Changes</h2>
+      <p>
+        This version introduces optional Pro licensing through Dodo Payments (see above). Only the licence key and a device
+        name are transmitted, and only when you activate or re-check a licence. The extension continues to work without a
+        connection. Material changes to this policy will be reflected in the store listing and in the extension before they
+        ship.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Support: <em>[replace with support@your-domain before publishing]</em><br />
+        Site: <a href="https://listingfix.github.io/">listingfix.github.io</a>
+      </p>
+
+      <h2>Chrome Web Store data-use disclosure (summary)</h2>
+      <ul>
+        <li><strong>Does the extension collect personally identifiable information?</strong> No spreadsheet or browsing data. Only a licence key and device name are sent when you activate Pro.</li>
+        <li><strong>Does it collect health, financial, authentication, personal communications, location, or web history data?</strong> No.</li>
+        <li><strong>Does it collect website content?</strong> It reads form fields on the page you activate it on, on demand. If Pro Smart Scan is enabled, ambiguous labels and nearby question text are processed locally by Chrome’s on-device model and are not transmitted anywhere.</li>
+        <li><strong>Is data sold to third parties?</strong> No.</li>
+        <li><strong>Is data used for purposes unrelated to the single purpose?</strong> No.</li>
+        <li><strong>Is data used to determine creditworthiness or for lending?</strong> No.</li>
+      </ul>
+
+      <footer>
+        <span>© 2026 RowRelay</span>
+        <span><a href="./">Back to RowRelay</a> · <a href="https://listingfix.github.io/">listingfixsolutions</a></span>
+      </footer>
+    </div>
+  </body>
+</html>

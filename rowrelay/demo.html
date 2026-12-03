@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RowRelay practice form</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root { --blue: #2563eb; --navy: #0f172a; --slate: #64748b; --line: #e2e8f0; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 15px/1.55 Inter, system-ui, -apple-system, sans-serif; color: var(--navy); background: #f8fafc; }
+      .wrap { max-width: 680px; margin: 48px auto; padding: 0 20px 64px; }
+      .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); }
+      .tag span { width: 8px; height: 8px; border-radius: 3px; background: var(--blue); }
+      h1 { font-size: 26px; line-height: 1.25; margin: 12px 0 6px; letter-spacing: -0.02em; }
+      p.hint { color: var(--slate); font-size: 14px; margin: 0 0 28px; }
+      form { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .row { margin-bottom: 16px; }
+      label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 6px; color: #334155; }
+      input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; }
+      textarea { min-height: 84px; resize: vertical; }
+      button { margin-top: 8px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+      button:hover { background: #1d4ed8; }
+      .success { display: none; margin-top: 20px; padding: 14px; border: 1px solid #bbf7d0; background: #ecfdf3; border-radius: 10px; color: #166534; font-weight: 500; }
+      .note { margin-top: 24px; font-size: 13px; color: var(--slate); }
+      code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef2f7; padding: 2px 5px; border-radius: 4px; }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="tag"><span></span> RowRelay practice</div>
+      <h1>Contact intake — practice form</h1>
+      <p class="hint">
+        A safe page for trying RowRelay. Nothing is sent anywhere: the form clears itself and shows a confirmation
+        message, which RowRelay uses as the success indicator (<code>#success</code>).
+      </p>
+
+      <form id="contactForm" novalidate>
+        <div class="grid">
+          <div class="row">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" required autocomplete="off" placeholder="Ada Lovelace" />
+          </div>
+          <div class="row">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" required autocomplete="off" />
+          </div>
+          <div class="row">
+            <label for="company">Company Name</label>
+            <input id="company" name="company" type="text" autocomplete="off" />
+          </div>
+          <div class="row">
+            <label for="phone">Contact Number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="off" />
+          </div>
+          <div class="row">
+            <label for="title">Job Title</label>
+            <input id="title" name="title" type="text" autocomplete="off" />
+          </div>
+          <div class="row">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="url" autocomplete="off" placeholder="https://example.com" />
+          </div>
+          <div class="row">
+            <label for="startDate">Start Date</label>
+            <input id="startDate" name="startDate" type="date" />
+          </div>
+          <div class="row">
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="quantity" type="number" min="1" max="500" />
+          </div>
+          <div class="row">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Choose…</option>
+              <option value="uk">United Kingdom</option>
+              <option value="us">United States</option>
+              <option value="de">Germany</option>
+              <option value="fi">Finland</option>
+            </select>
+          </div>
+          <fieldset class="row" style="border: 0; padding: 0; margin: 0">
+            <legend style="font-weight: 600; font-size: 12px; color: #334155; margin-bottom: 6px">Contact preference</legend>
+            <label style="font-weight: 400; display: flex; gap: 8px; align-items: center">
+              <input type="radio" name="preference" value="email" style="width: auto" /> Email
+            </label>
+            <label style="font-weight: 400; display: flex; gap: 8px; align-items: center">
+              <input type="radio" name="preference" value="phone" style="width: auto" /> Phone
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="row">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" maxlength="500"></textarea>
+        </div>
+
+        <label style="font-weight: 400; display: flex; gap: 8px; align-items: center; margin-bottom: 16px">
+          <input type="checkbox" name="newsletter" value="yes" style="width: auto" />
+          Subscribe to the newsletter
+        </label>
+
+        <button type="submit" id="submitBtn">Submit contact</button>
+      </form>
+
+      <div class="success" id="success" role="status">Thank you! Your contact was saved.</div>
+
+      <p class="note">
+        Try it with RowRelay: open the extension, load the sample spreadsheet, read this page’s fields, then run one
+        record at a time.
+      </p>
+    </div>
+
+    <script>
+      const form = document.getElementById('contactForm');
+      // Editing the form clears the previous confirmation, like most real forms.
+      ['input', 'change'].forEach(function (type) {
+        form.addEventListener(type, function () {
+          document.getElementById('success').style.display = 'none';
+        });
+      });
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.fullName.value.trim() || !form.email.value.trim()) {
+          return;
+        }
+        document.getElementById('success').style.display = 'block';
+        form.querySelectorAll('input, select, textarea').forEach(function (field) {
+          if (field.type === 'checkbox' || field.type === 'radio') field.checked = false;
+          else field.value = '';
+        });
+      });
+    </script>
+  </body>
+</html>
