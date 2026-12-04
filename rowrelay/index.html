@@ -68,7 +68,7 @@
       .table-simple { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; }
       .table-simple th, .table-simple td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--rp-border); }
       .table-simple th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rp-text-2); }
-      .pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+      .pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
       .price { border: 1px solid var(--rp-border); border-radius: 12px; padding: 18px; background: var(--rp-bg); }
       .price--featured { border-color: var(--rp-blue); box-shadow: 0 0 0 1px var(--rp-blue); }
       .price h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rp-text-2); }
@@ -265,10 +265,10 @@
       <section id="pricing">
         <h2>Transparent pricing, still in beta</h2>
         <p class="lede">
-          The free tier is meant to be genuinely useful. Pro exists for heavier batches and automatic
-          submission — and it is not on sale yet.
+          The free tier is meant to be genuinely useful. Pro is a monthly subscription for heavier
+          batches, automatic submission and AI-assisted Smart Scan.
         </p>
-        <span class="badge-note">Beta · no payment is collected today</span>
+        <span class="badge-note">Pro · $9/month · cancel anytime</span>
         <div class="pricing">
           <div class="price">
             <h3>Free</h3>
@@ -286,23 +286,13 @@
           <div class="price price--featured">
             <h3>Pro</h3>
             <div class="amount">$9<span style="font-size: 13px; font-weight: 500; color: var(--rp-text-2)"> / month</span></div>
-            <p class="fine" style="margin-top: 0">Planned · subject to validation.</p>
+            <p class="fine" style="margin-top: 0">Billed monthly. Subject to validation.</p>
             <ul>
               <li>Controlled automatic submission</li>
               <li>Unlimited mapping profiles</li>
               <li>Up to 2,000 records per run</li>
               <li>Longer history retention</li>
               <li>CSV execution reports</li>
-            </ul>
-          </div>
-          <div class="price">
-            <h3>Lifetime</h3>
-            <div class="amount">$199</div>
-            <p class="fine" style="margin-top: 0">Planned one-time option.</p>
-            <ul>
-              <li>Everything in Pro</li>
-              <li>One payment, no subscription</li>
-              <li>Same local-first architecture</li>
             </ul>
           </div>
         </div>
