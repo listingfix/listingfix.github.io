@@ -38,7 +38,7 @@
       <div class="tag"><span></span> Legal</div>
       <h1>RowRelay privacy policy</h1>
       <p class="meta">
-        <strong>Last updated:</strong> 4 December 2026 &nbsp;·&nbsp;
+        <strong>Last updated:</strong> 6 December 2026 &nbsp;·&nbsp;
         <strong>Applies to:</strong> RowRelay Chrome extension, version 0.2.0
       </p>
 
@@ -51,18 +51,26 @@
         <h2 style="margin-top: 0">Summary</h2>
         <ul>
           <li>RowRelay has no account system and no analytics.</li>
-          <li>Your spreadsheets, mappings and results stay in your browser.</li>
+          <li>
+            Your spreadsheets, mappings and results stay in your browser. Imported spreadsheet values can include names,
+            email addresses, phone numbers and other business data; RowRelay processes them locally to fill the form you
+            choose.
+          </li>
           <li>RowRelay reads a web page only after you explicitly ask it to.</li>
           <li>
-            Optional Pro licences and the Smart Scan cloud fallback are the only network features. Licence checks send a
-            licence key and a device name to Dodo Payments; spreadsheet data is never sent.
+            When you submit a form, the values you approved go to the website you chose, exactly as if you had typed them.
+            They are never sent to the developer.
+          </li>
+          <li>
+            Optional Pro licences and the Smart Scan cloud fallback are the only developer-operated network features.
+            Licence checks send a licence key and a device name to Dodo Payments.
           </li>
           <li>
             Pro Smart Scan uses Chrome’s built-in Gemini Nano model on your device when it is available. Otherwise it uses
             Cloudflare Workers AI. Either way it processes only ambiguous field labels, options and nearby question text;
             input values, passwords, payment fields, field names and page HTML are excluded.
           </li>
-          <li>Nothing is sold or shared beyond the licence check.</li>
+          <li>Nothing is sold, used for advertising, or used to determine creditworthiness.</li>
         </ul>
       </div>
 
@@ -216,10 +224,19 @@
         Site: <a href="https://listingfix.github.io/">listingfix.github.io</a>
       </p>
 
+      <h2>Limited Use</h2>
+      <p>
+        RowRelay uses user data only to provide its single purpose: filling web forms from spreadsheet records the user
+        imported. It does not sell user data, does not transfer it for advertising or profiling, and does not use it to
+        determine creditworthiness or for lending. Transfers are limited to the website the user explicitly submits to,
+        the optional licence service, and the optional Cloudflare Workers AI fallback described above. This disclosure
+        applies to raw and derived data.
+      </p>
+
       <h2>Chrome Web Store data-use disclosure (summary)</h2>
       <ul>
-        <li><strong>Does the extension collect personally identifiable information?</strong> No spreadsheet or browsing data. Only a licence key and device name are sent when you activate Pro.</li>
-        <li><strong>Does it collect health, financial, authentication, personal communications, location, or web history data?</strong> No.</li>
+        <li><strong>Does the extension handle personally identifiable information?</strong> Yes, when you import a spreadsheet containing names, email addresses, phone numbers or similar records. Those values are stored locally, used to fill the form you choose, and sent only to the website you submit to. They are not sent to the developer. Only a licence key and a generic device name are sent to the licence service when you activate Pro.</li>
+        <li><strong>Does it collect health, financial, authentication, personal communications, location, web history, or user-activity data?</strong> No. Payment details are entered on Dodo Payments’ checkout page, not in the extension. Password, card and one-time-code fields are excluded. The extension does not read browsing history or monitor clicks, keystrokes, mouse position or scrolling. A Pro licence key is a purchase identifier sent only for activation, not a login credential.</li>
         <li><strong>Does it collect website content?</strong> It reads form fields on the page you activate it on, on demand. If Pro Smart Scan is enabled, ambiguous labels and nearby question text are processed locally by Chrome’s on-device model when available. If it is unavailable, that sanitized text is sent to Cloudflare Workers AI for label suggestions; values and page HTML are never sent.</li>
         <li><strong>Is data sold to third parties?</strong> No.</li>
         <li><strong>Is data used for purposes unrelated to the single purpose?</strong> No.</li>
