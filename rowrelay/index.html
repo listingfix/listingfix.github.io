@@ -99,6 +99,7 @@
         <nav class="site">
           <a href="#how">How it works</a>
           <a href="#reliability">Reliability</a>
+          <a href="#pro">Pro</a>
           <a href="#privacy">Privacy</a>
           <a href="#pricing">Pricing</a>
           <a href="demo.html">Practice form</a>
@@ -238,6 +239,44 @@
         </div>
       </section>
 
+      <section id="pro">
+        <h2>What Pro adds</h2>
+        <p class="lede">
+          Pro is for people running batches every week, not a gate in front of the basics. Verification, duplicate
+          protection and crash recovery stay in the free tier.
+        </p>
+        <div class="grid2">
+          <div class="feature">
+            <h3>Automatic submission</h3>
+            <p>
+              Processes the batch without a click per record, and only after you configure a success indicator. A record
+              that cannot be verified is set aside for review, never retried in the background.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Receipts and audit exports</h3>
+            <p>
+              Every verified record keeps the confirmation text, URL, time and attempt count — never the spreadsheet
+              values — so it can be pasted into a support ticket. Export the run as an audit CSV or a receipt bundle.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Pro Smart Scan</h3>
+            <p>
+              Reviews vague labels such as "Reference" or "Value 2". Chrome's on-device Gemini Nano is used first, with
+              Cloudflare Workers AI as the fallback when the device cannot run it. Values and page HTML are never sent.
+            </p>
+          </div>
+          <div class="feature">
+            <h3>Google Sheets and shared profiles</h3>
+            <p>
+              Pull rows from a sheet shared as "Anyone with the link — Viewer", or hand a colleague a small
+              <code>.rowrelay.json</code> mapping file. Imports are refused when the schema or the site does not match.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="privacy">
         <h2>Your spreadsheet stays yours</h2>
         <p class="lede">
@@ -253,65 +292,70 @@
             <tr><td>Mapping profiles and settings</td><td>Chrome local extension storage</td></tr>
             <tr><td>Run results and evidence</td><td>IndexedDB in your browser</td></tr>
             <tr><td>Form values on submit</td><td>Only the website you are filling, as if typed by hand</td></tr>
-            <tr><td>Anything to the developer</td><td>Nothing</td></tr>
+            <tr><td>Licence key and device name</td><td>The licence service and Dodo Payments, only when you activate or check Pro</td></tr>
+            <tr><td>Ambiguous field labels (Pro Smart Scan)</td><td>Chrome's on-device model, or Cloudflare Workers AI when the device cannot run it</td></tr>
+            <tr><td>Analytics, accounts, anything else</td><td>Nothing</td></tr>
           </tbody>
         </table>
         <p class="note" style="margin-top: 18px">
-          Password, card and one-time-code fields are excluded by design. RowRelay does not bypass
-          CAPTCHA, MFA or bot protection, and it does not claim compatibility with every website.
+          Password, card and one-time-code fields are excluded by design. Smart Scan sends labels, options and nearby
+          question text only — never values, field names or page HTML. RowRelay does not bypass CAPTCHA, MFA or bot
+          protection, and it does not claim compatibility with every website.
         </p>
       </section>
 
       <section id="pricing">
-        <h2>Transparent pricing, still in beta</h2>
+        <h2>Free to use. Pro when the batch gets big.</h2>
         <p class="lede">
-          The free tier is meant to be genuinely useful. Pro is a monthly subscription for heavier
-          batches, automatic submission and AI-assisted Smart Scan.
+          The free tier is a complete workflow. Pro is a flat $9 per month for automatic submission, Smart Scan,
+          receipts and audit exports, Google Sheets import and shared mapping profiles.
         </p>
-        <span class="badge-note">Pro · $9/month · cancel anytime</span>
         <div class="pricing">
           <div class="price">
             <h3>Free</h3>
             <div class="amount">$0</div>
-            <p class="fine" style="margin-top: 0">For trying the workflow on real work.</p>
+            <p class="fine" style="margin-top: 0">No account and no card.</p>
             <ul>
               <li>CSV and XLSX import</li>
-              <li>Manual mapping and suggestions</li>
+              <li>Field detection and manual mapping</li>
               <li>Pre-submission validation</li>
-              <li>Assisted execution</li>
-              <li>Duplicate protection, crash recovery</li>
-              <li>25 records per run, 1 profile</li>
+              <li>Assisted runs, one confirmation per record</li>
+              <li>Duplicate protection and crash recovery</li>
+              <li>25 records per run · 1 saved profile · 7-day history</li>
             </ul>
           </div>
           <div class="price price--featured">
             <h3>Pro</h3>
             <div class="amount">$9<span style="font-size: 13px; font-weight: 500; color: var(--rp-text-2)"> / month</span></div>
-            <p class="fine" style="margin-top: 0">Billed monthly. Subject to validation.</p>
+            <p class="fine" style="margin-top: 0">Billed monthly through Dodo Payments. Cancel anytime.</p>
             <ul>
-              <li>Controlled automatic submission</li>
-              <li>Unlimited mapping profiles</li>
-              <li>Up to 2,000 records per run</li>
-              <li>Longer history retention</li>
-              <li>CSV execution reports</li>
+              <li>Automatic submission, gated by your success indicator</li>
+              <li>Pro Smart Scan for ambiguous field labels</li>
+              <li>Receipts, audit CSV and receipt bundles</li>
+              <li>Google Sheets import from a public sheet</li>
+              <li>Shareable mapping profiles</li>
+              <li>2,000 records per run · unlimited profiles · 90-day history</li>
             </ul>
           </div>
         </div>
         <p class="note" style="margin-top: 16px">
-          Prices are hypotheses, not commitments. Reliability features are never held back to force an upgrade.
+          Payment is handled on Dodo Payments' checkout page, not inside the extension, and Pro is activated with a
+          licence key. No per-fill or per-seat charge.
         </p>
       </section>
 
       <section id="install">
         <h2>Install RowRelay</h2>
         <p class="lede">
-          RowRelay is distributed through the Chrome Web Store. During the beta, you can also load the
-          unpacked build from the repository.
+          RowRelay is distributed through the Chrome Web Store. It does nothing until you open it, and it needs no
+          account.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--primary btn--lg" href="#">Chrome Web Store listing</a>
+          <!-- Replace with the published item URL once the Chrome Web Store review is complete. -->
+          <a class="btn btn--primary btn--lg" href="https://chromewebstore.google.com/">Chrome Web Store listing</a>
           <a class="btn btn--lg" href="demo.html">Try the practice form</a>
         </div>
-        <p class="fine">Requires Chrome 116 or newer. No account required.</p>
+        <p class="fine">Requires Chrome 116 or newer. The free tier works without a card. The listing opens after store review.</p>
       </section>
     </main>
 
