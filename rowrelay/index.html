@@ -263,8 +263,8 @@
           <div class="feature">
             <h3>Pro Smart Scan</h3>
             <p>
-              Reviews vague labels such as "Reference" or "Value 2". Chrome's on-device Gemini Nano is used first, with
-              Cloudflare Workers AI as the fallback when the device cannot run it. Values and page HTML are never sent.
+              Reviews vague labels such as "Reference" or "Value 2" with Cloudflare Workers AI, so no large on-device
+              model download is needed. Values and page HTML are never sent.
             </p>
           </div>
           <div class="feature">
@@ -293,7 +293,7 @@
             <tr><td>Run results and evidence</td><td>IndexedDB in your browser</td></tr>
             <tr><td>Form values on submit</td><td>Only the website you are filling, as if typed by hand</td></tr>
             <tr><td>Licence key and device name</td><td>The licence service and Dodo Payments, only when you activate or check Pro</td></tr>
-            <tr><td>Ambiguous field labels (Pro Smart Scan)</td><td>Chrome's on-device model, or Cloudflare Workers AI when the device cannot run it</td></tr>
+            <tr><td>Ambiguous field labels (Pro Smart Scan)</td><td>Cloudflare Workers AI only</td></tr>
             <tr><td>Analytics, accounts, anything else</td><td>Nothing</td></tr>
           </tbody>
         </table>
@@ -307,8 +307,8 @@
       <section id="pricing">
         <h2>Free to use. Pro when the batch gets big.</h2>
         <p class="lede">
-          The free tier is a complete workflow. Pro is a flat $9 per month for automatic submission, Smart Scan,
-          receipts and audit exports, Google Sheets import and shared mapping profiles.
+          The free tier is a complete workflow. Pro is a flat $9 per month after a 3-day free trial, for automatic
+          submission, Smart Scan, receipts and audit exports, Google Sheets import and shared mapping profiles.
         </p>
         <div class="pricing">
           <div class="price">
@@ -327,7 +327,7 @@
           <div class="price price--featured">
             <h3>Pro</h3>
             <div class="amount">$9<span style="font-size: 13px; font-weight: 500; color: var(--rp-text-2)"> / month</span></div>
-            <p class="fine" style="margin-top: 0">Billed monthly through Dodo Payments. Cancel anytime.</p>
+            <p class="fine" style="margin-top: 0">3-day free trial, then billed monthly through Dodo Payments. Cancel anytime.</p>
             <ul>
               <li>Automatic submission, gated by your success indicator</li>
               <li>Pro Smart Scan for ambiguous field labels</li>

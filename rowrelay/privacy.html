@@ -62,13 +62,13 @@
             They are never sent to the developer.
           </li>
           <li>
-            Optional Pro licences and the Smart Scan cloud fallback are the only developer-operated network features.
+            Optional Pro licences and Pro Smart Scan are the only developer-operated network features.
             Licence checks send a licence key and a device name to Dodo Payments.
           </li>
           <li>
-            Pro Smart Scan uses Chrome’s built-in Gemini Nano model on your device when it is available. Otherwise it uses
-            Cloudflare Workers AI. Either way it processes only ambiguous field labels, options and nearby question text;
-            input values, passwords, payment fields, field names and page HTML are excluded.
+            Pro Smart Scan uses Cloudflare Workers AI by default, so no large on-device model download is needed. It
+            processes only ambiguous field labels, options and nearby question text; input values, passwords, payment
+            fields, field names and page HTML are excluded.
           </li>
           <li>Nothing is sold, used for advertising, or used to determine creditworthiness.</li>
         </ul>
@@ -98,10 +98,9 @@
       <ul>
         <li>No file uploads.</li>
         <li>
-          No AI or API calls for form filling. Pro Smart Scan prefers Chrome’s built-in Prompt API and Gemini Nano, which
-          runs locally after the model download. If Gemini Nano is unavailable on the device, Smart Scan can use
-          Cloudflare Workers AI instead; that request contains only the licence key, device instance id, language and
-          the sanitized ambiguous-field list described below.
+          No AI or API calls for form filling. Pro Smart Scan uses Cloudflare Workers AI by default; that request
+          contains only the licence key, device instance id, language and the sanitized ambiguous-field list described
+          below. When no cloud endpoint is configured, Smart Scan can use Chrome’s built-in on-device model locally.
         </li>
         <li>No analytics, crash reporting, or telemetry.</li>
         <li>No advertising or tracking identifiers.</li>
@@ -121,12 +120,13 @@
       </p>
       <p>
         Smart Scan is optional and Pro-only. If you enable it, RowRelay builds a compact list of ambiguous field labels,
-        options and nearby question text. When Chrome supports Gemini Nano, that list is passed to the local model and
-        does not leave your device. When it does not, RowRelay sends the same sanitized list, your licence key and device
-        instance id to Cloudflare Workers AI to generate suggestions. The model returns suggested labels, which RowRelay
-        validates and marks in the mapping table. RowRelay does not send field values, passwords, payment fields, hidden
-        inputs, field names, page HTML, URLs or browsing data. Cloudflare lists zero data retention for the Workers AI
-        model used here; prompts are not stored by RowRelay.
+        options and nearby question text. RowRelay sends that sanitized list, your licence key and device instance id to
+        Cloudflare Workers AI to generate suggestions. The model returns suggested labels, which RowRelay validates and
+        marks in the mapping table. RowRelay does not send field values, passwords, payment fields, hidden inputs, field
+        names, page HTML, URLs or browsing data. Cloudflare lists zero data retention for the Workers AI model used
+        here; prompts are not stored by RowRelay. The licence Worker counts the total daily Smart Scan calls. When the
+        daily limit is reached, Smart Scan turns off until the next day (UTC) and shows “AI usage limit exceeded. Please
+        use again tomorrow.”
       </p>
 
       <h2>What RowRelay reads</h2>
@@ -138,8 +138,8 @@
         <li>Form controls (inputs, textareas, selects, radios, checkboxes), their labels, names, ids, placeholders, types and options.</li>
         <li>
           Nearby question and section text for ambiguous fields when Pro Smart Scan is enabled. This context is sanitized
-          to remove control values before being passed to the selected AI model (on-device, or Cloudflare Workers AI when
-          on-device is unavailable).
+          to remove control values before being passed to the selected AI model (Cloudflare Workers AI, or the local
+          model when no cloud endpoint is configured).
         </li>
         <li>The page URL and title (to identify the site and confirm navigation).</li>
         <li>Visible page text and DOM changes while verifying a submission (to look for the success indicator you configured).</li>
@@ -228,8 +228,8 @@
       <p>
         RowRelay uses user data only to provide its single purpose: filling web forms from spreadsheet records the user
         imported. It does not sell user data, does not transfer it for advertising or profiling, and does not use it to
-        determine creditworthiness or for lending. Transfers are limited to the website the user explicitly submits to,
-        the optional licence service, and the optional Cloudflare Workers AI fallback described above. This disclosure
+        determine creditworthiness or for lending.         Transfers are limited to the website the user explicitly submits to,
+        the optional licence service, and the optional Cloudflare Workers AI service described above. This disclosure
         applies to raw and derived data.
       </p>
 
@@ -237,7 +237,7 @@
       <ul>
         <li><strong>Does the extension handle personally identifiable information?</strong> Yes, when you import a spreadsheet containing names, email addresses, phone numbers or similar records. Those values are stored locally, used to fill the form you choose, and sent only to the website you submit to. They are not sent to the developer. Only a licence key and a generic device name are sent to the licence service when you activate Pro.</li>
         <li><strong>Does it collect health, financial, authentication, personal communications, location, web history, or user-activity data?</strong> No. Payment details are entered on Dodo Payments’ checkout page, not in the extension. Password, card and one-time-code fields are excluded. The extension does not read browsing history or monitor clicks, keystrokes, mouse position or scrolling. A Pro licence key is a purchase identifier sent only for activation, not a login credential.</li>
-        <li><strong>Does it collect website content?</strong> It reads form fields on the page you activate it on, on demand. If Pro Smart Scan is enabled, ambiguous labels and nearby question text are processed locally by Chrome’s on-device model when available. If it is unavailable, that sanitized text is sent to Cloudflare Workers AI for label suggestions; values and page HTML are never sent.</li>
+        <li><strong>Does it collect website content?</strong> It reads form fields on the page you activate it on, on demand. If Pro Smart Scan is enabled, ambiguous labels and nearby question text are sent to Cloudflare Workers AI for label suggestions; values and page HTML are never sent. When no cloud endpoint is configured, the local on-device model is used instead.</li>
         <li><strong>Is data sold to third parties?</strong> No.</li>
         <li><strong>Is data used for purposes unrelated to the single purpose?</strong> No.</li>
         <li><strong>Is data used to determine creditworthiness or for lending?</strong> No.</li>
