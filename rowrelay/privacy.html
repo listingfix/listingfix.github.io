@@ -69,9 +69,9 @@
             Pro Smart Scan uses Cloudflare Workers AI when it is enabled and licensed, unless you save your own AI
             provider API key in Settings (then the same sanitized labels go directly to that provider). No large model
             download is needed. It processes only ambiguous field labels, options and nearby question text; input values,
-            passwords, payment fields, field names and page HTML are excluded. A daily call limit applies; when it is
-            reached, Smart Scan turns off until the next day and shows “AI usage limit exceeded. Please use again
-            tomorrow.”
+            passwords, payment fields, field names and page HTML are excluded. Each Pro licence has a daily call limit,
+            and a global daily cap protects the total Workers AI allowance. When a limit is reached, Smart Scan turns off
+            until the next day and shows “AI usage limit exceeded. Please use again tomorrow.”
           </li>
           <li>Nothing is sold, used for advertising, or used to determine creditworthiness.</li>
         </ul>
@@ -129,9 +129,9 @@
         Cloudflare Workers AI to generate suggestions. The model returns suggested labels, which RowRelay validates and
         marks in the mapping table. RowRelay does not send field values, passwords, payment fields, hidden inputs, field
         names, page HTML, URLs or browsing data. Cloudflare lists zero data retention for the Workers AI model used
-        here; prompts are not stored by RowRelay. The licence Worker counts the total daily Smart Scan calls. When the
-        daily limit is reached, Smart Scan turns off until the next day (UTC) and shows “AI usage limit exceeded. Please
-        use again tomorrow.”
+        here; prompts are not stored by RowRelay. The licence Worker counts daily Smart Scan calls per licence and also
+        enforces a global daily cap. When a limit is reached, Smart Scan turns off until the next day (UTC) and shows “AI
+        usage limit exceeded. Please use again tomorrow.”
       </p>
 
       <h2>What RowRelay reads</h2>
